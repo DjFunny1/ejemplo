@@ -1,0 +1,492 @@
+Pastebin
+API
+tools
+faq
+paste
+Search...
+
+DjFunny
+FREE
+DjFunny
+ 
+SHARE
+TWEET
+TakisconCoca
+Untitled
+TakisconCoca
+Aug 7th, 2025
+2
+0
+Never
+Add comment
+ 5.11 KB | None |  
+      
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Perfil Estilo Instagram</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background: url('https://i.imgur.com/0L9OTAx.gif') no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+    }
+ 
+    .ig-wrapper {
+      max-width: 1000px;
+      margin: 30px auto;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+ 
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+ 
+    .profile-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 3px solid #e1306c;
+      object-fit: cover;
+    }
+ 
+    .profile-info {
+      flex: 1;
+    }
+ 
+    .profile-info h2 {
+      font-size: 24px;
+      margin: 0;
+    }
+ 
+    .profile-info .stats {
+      margin: 10px 0;
+      font-size: 14px;
+    }
+ 
+    .profile-info .follow-btn {
+      background: #0095f6;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 4px;
+      display: inline-block;
+      font-size: 14px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+ 
+    .highlights {
+      display: flex;
+      gap: 15px;
+      margin: 25px 0;
+    }
+ 
+    .highlight-circle {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #ccc;
+    }
+ 
+    .highlight-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+ 
+    .gallery-container {
+      max-height: 500px;
+      overflow-y: scroll;
+      padding-right: 10px;
+    }
+ 
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+ 
+    .gallery img {
+      width: 100%;
+      border-radius: 5px;
+      object-fit: cover;
+      cursor: pointer;
+    }
+ 
+    /* Modal general */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      padding-top: 60px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.9);
+    }
+ 
+    /* Imagen dentro del modal */
+    .modal-content {
+      margin: auto;
+      display: block;
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 10px;
+    }
+ 
+    /* Botón cerrar (X) */
+    .close {
+      position: absolute;
+      top: 30px;
+      right: 35px;
+      color: #fff;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+ 
+    .close:hover {
+      color: #bbb;
+    }
+  </style>
+</head>
+<body>
+ 
+  <div class="ig-wrapper">
+    <div class="profile-top">
+      <img class="profile-img" src="https://i.imgur.com/ZMTOZRm.png" alt="perfil">
+      <div class="profile-info">
+        <h2>user <img src="https://i.imgur.com/6zDwQne.png" width="16"></h2>
+        <div class="stats"><strong>19</strong> Posts &nbsp; <strong>13.9M</strong> Followers &nbsp; <strong>30</strong> Following</div>
+        <div class="desc">
+          <strong>NOMBRE</strong><br>
+          desc.<br>
+          Followed by <a href="#">@user</a>, <a href="#">@guest</a> and 9 others
+        </div>
+        <div class="follow-btn">Follow</div>
+      </div>
+    </div>
+ 
+    <div class="highlights">
+      <div class="highlight-circle">
+        <img src="https://i.imgur.com/gEuePq1.png" alt="igtv">
+      </div>
+      <div class="highlight-circle">
+        <img src="https://i.imgur.com/V8RLZTo.png" alt="love">
+      </div>
+    </div>
+ 
+    <div class="gallery-container">
+      <div class="gallery">
+        <img src="https://i.imgur.com/On8Lu3w.jpg" alt="img1">
+        <img src="https://i.imgur.com/W03LYlz.jpg" alt="img2">
+        <img src="https://i.imgur.com/CMwOBci.jpg" alt="img3">
+        <img src="https://i.imgur.com/IaVK49Q.jpg" alt="img4">
+        <img src="https://i.imgur.com/W03LYlz.jpg" alt="img5">
+        <img src="https://i.imgur.com/MiwzEDz.jpg" alt="img6">
+        <img src="https://i.imgur.com/On8Lu3w.jpg" alt="img7">
+        <img src="https://i.imgur.com/V8RLZTo.png" alt="img8">
+        <img src="https://i.imgur.com/gEuePq1.png" alt="img9">
+      </div>
+    </div>
+  </div>
+ 
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modal-img">
+  </div>
+ 
+  <!-- JavaScript -->
+  <script>
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modal-img");
+    const closeBtn = document.querySelector(".close");
+    const galleryImgs = document.querySelectorAll(".gallery img");
+ 
+    galleryImgs.forEach(img => {
+      img.addEventListener("click", () => {
+        modal.style.display = "block";
+        modalImg.src = img.src;
+      });
+    });
+ 
+    closeBtn.onclick = () => {
+      modal.style.display = "none";
+    }
+ 
+    window.onclick = (e) => {
+      if (e.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+ 
+</body>
+</html>
+RAW Paste Data 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Perfil Estilo Instagram</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+      background: url('https://i.imgur.com/0L9OTAx.gif') no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+    }
+
+    .ig-wrapper {
+      max-width: 1000px;
+      margin: 30px auto;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .profile-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 3px solid #e1306c;
+      object-fit: cover;
+    }
+
+    .profile-info {
+      flex: 1;
+    }
+
+    .profile-info h2 {
+      font-size: 24px;
+      margin: 0;
+    }
+
+    .profile-info .stats {
+      margin: 10px 0;
+      font-size: 14px;
+    }
+
+    .profile-info .follow-btn {
+      background: #0095f6;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 4px;
+      display: inline-block;
+      font-size: 14px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .highlights {
+      display: flex;
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .highlight-circle {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #ccc;
+    }
+
+    .highlight-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-container {
+      max-height: 500px;
+      overflow-y: scroll;
+      padding-right: 10px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 5px;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    /* Modal general */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      padding-top: 60px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.9);
+    }
+
+    /* Imagen dentro del modal */
+    .modal-content {
+      margin: auto;
+      display: block;
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 10px;
+    }
+
+    /* Botón cerrar (X) */
+    .close {
+      position: absolute;
+      top: 30px;
+      right: 35px;
+      color: #fff;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .close:hover {
+      color: #bbb;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ig-wrapper">
+    <div class="profile-top">
+      <img class="profile-img" src="https://i.imgur.com/ZMTOZRm.png" alt="perfil">
+      <div class="profile-info">
+        <h2>user <img src="https://i.imgur.com/6zDwQne.png" width="16"></h2>
+        <div class="stats"><strong>19</strong> Posts &nbsp; <strong>13.9M</strong> Followers &nbsp; <strong>30</strong> Following</div>
+        <div class="desc">
+          <strong>NOMBRE</strong><br>
+          desc.<br>
+          Followed by <a href="#">@user</a>, <a href="#">@guest</a> and 9 others
+        </div>
+        <div class="follow-btn">Follow</div>
+      </div>
+    </div>
+
+    <div class="highlights">
+      <div class="highlight-circle">
+        <img src="https://i.imgur.com/gEuePq1.png" alt="igtv">
+      </div>
+      <div class="highlight-circle">
+        <img src="https://i.imgur.com/V8RLZTo.png" alt="love">
+      </div>
+    </div>
+
+    <div class="gallery-container">
+      <div class="gallery">
+        <img src="https://i.imgur.com/On8Lu3w.jpg" alt="img1">
+        <img src="https://i.imgur.com/W03LYlz.jpg" alt="img2">
+        <img src="https://i.imgur.com/CMwOBci.jpg" alt="img3">
+        <img src="https://i.imgur.com/IaVK49Q.jpg" alt="img4">
+        <img src="https://i.imgur.com/W03LYlz.jpg" alt="img5">
+        <img src="https://i.imgur.com/MiwzEDz.jpg" alt="img6">
+        <img src="https://i.imgur.com/On8Lu3w.jpg" alt="img7">
+        <img src="https://i.imgur.com/V8RLZTo.png" alt="img8">
+        <img src="https://i.imgur.com/gEuePq1.png" alt="img9">
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modal-img">
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modal-img");
+    const closeBtn = document.querySelector(".close");
+    const galleryImgs = document.querySelectorAll(".gallery img");
+
+    galleryImgs.forEach(img => {
+      img.addEventListener("click", () => {
+        modal.style.display = "block";
+        modalImg.src = img.src;
+      });
+    });
+
+    closeBtn.onclick = () => {
+      modal.style.display = "none";
+    }
+
+    window.onclick = (e) => {
+      if (e.target == modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>
+Your Comment
+Syntax Highlighting:
+None
+My Pastes
+xatError-Banner
+40 days ago | 0.75 KB
+Untitled
+329 days ago | 0.06 KB
+Untitled
+1 year ago | 0.07 KB
+YouDaBoom!
+1 year ago | 2.68 KB
+Public Pastes
+✅ Crypto Method
+JavaScript | 1 sec ago | 0.94 KB
+Swapzone Glitch (Working)
+JavaScript | 33 sec ago | 0.94 KB
+Exchange Exploit
+JavaScript | 1 min ago | 0.94 KB
+ChangeNOW Bug (Get more on BTC swaps)
+JavaScript | 1 min ago | 0.94 KB
+ChangeNOW Exploit
+JavaScript | 2 min ago | 0.94 KB
+✅ MAKE $500 IN 15 MIN
+JavaScript | 2 min ago | 0.94 KB
+GMAIL Logs (2FA disabled)
+JavaScript | 3 min ago | 0.94 KB
+✅ Exploit 500$ in 15 Minutes
+JavaScript | 3 min ago | 0.94 KB
+create new paste  /  syntax languages  /  archive  /  faq  /  tools  /  night mode  /  api  /  scraping api  /  news  /  pro
+privacy statement  /  cookies policy  /  terms of service /  security disclosure  /  dmca  /  report abuse  /  contact
+
+By using Pastebin.com you agree to our cookies policy to enhance your experience.
+Site design & logo © 2025 Pastebin
